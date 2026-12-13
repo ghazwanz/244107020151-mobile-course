@@ -47,7 +47,14 @@ class AiService implements AiClient {
     }
 
     final data = jsonDecode(response.body) as Map<String, dynamic>;
-    final text = data['candidates']?[0]?['content']?['parts']?[0]?['text'] as String?;
+    final candidates = data['candidates'] as List<dynamic>?;
+    final parts = candidates?.isNotEmpty ?? false
+        ? (candidates!.first as Map<String, dynamic>)['content']['parts']
+            as List<dynamic>?
+        : null;
+    final text = parts?.isNotEmpty ?? false
+        ? (parts!.first as Map<String, dynamic>)['text'] as String?
+        : null;
     if (text == null || text.isEmpty) {
       throw const AiException('Respons AI kosong.');
     }
