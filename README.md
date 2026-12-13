@@ -42,7 +42,7 @@ Pengembangan aplikasi mobile pada portofolio ini memanfaatkan ekosistem resmi:
 | **12** | Testing & Quality Assurance                    | [12-week-12-testing-quality-assurance](./12-week-12-testing-quality-assurance/)                                       |   ✅   |
 | **13** | CI/CD Automation with GitHub Actions           | [13-week-13-ci-cd-automation](./13-week-13-ci-cd-automation/)                                                         |   ✅   |
 | **14** | Deployment & Production Monitoring             | [14-week-14-deployment-monitoring](./14-week-14-deployment-monitoring/)                                               |   ✅   |
-| **15** | Secure Mobile Development                      | [15-week-15-secure-mobile-development](./15-week-15-secure-mobile-development/)                                       |        |
+| **15** | Secure Mobile Development                      | [15-week-15-secure-mobile-development](./15-week-15-secure-mobile-development/)                                       |   ✅   |
 | **16** | Final Project Expo & Showcase                  | [16-week-16-final-project-expo](./16-week-16-final-project-expo/)                                                     |        |
 
 ---
