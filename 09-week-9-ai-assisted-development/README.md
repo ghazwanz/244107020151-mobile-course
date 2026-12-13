@@ -45,11 +45,56 @@ flutter test      # 00:01 +6: All tests passed!
 - 4 unit test `filterNotes`: query kosong, case-insensitive, substring, hasil kosong.
 - 2 widget test: menampilkan judul catatan setelah dimuat, dan menampilkan empty state saat query tidak cocok.
 
+### Debug dengan test merah (bukti siklus verifikasi)
+
+Filter di-revert sengaja ke hasil mentah AI (pencocokan persis `==`) untuk membuktikan test mendeteksi bug:
+
+- `flutter test` → `00:00 +4 -2: Some tests failed.` — 2 test gagal (case-insensitive, substring). Bukti: [`screenshots/flutter-test-week9-red.png`](screenshots/flutter-test-week9-red.png).
+- Perbaikan kecil di use case (`toLowerCase().contains()`), lalu `flutter test` hijau.
+- Akar masalah dan siklus lengkap dicatat di [`docs/ai-log.md`](docs/ai-log.md) (bagian "Debug dengan test merah").
+
+### Refactoring Challenge (status 3 item)
+
+| Item | Status |
+| --- | --- |
+| Fungsi hasil AI > 80 baris dipecah jadi use case kecil yang bisa diuji | ✅ — `filterNotes` 13 baris, murni di domain |
+| Filter/search dipindah dari widget ke use case domain murni | ✅ — widget hanya memanggil `notifier.results()` |
+| Import lintas layer dihapus, analyze tetap bersih | ✅ — `grep` domain steril, `flutter analyze` tanpa isu |
+
+Bukti lengkap di [`docs/ai-log.md`](docs/ai-log.md) (bagian "Refactoring Challenge").
+
 ## Tangkapan Layar
 
-| Ilustrasi | |
-| --- | --- |
-| Pencarian dan empty state | ![UI pencarian catatan](screenshots/notes-search-ui.png) |
+### Test merah (bug: pencocokan persis `==`)
+
+![Test merah](screenshots/flutter-test-week9-red.png)
+
+`flutter test` gagal: `+4 -2` — dua test mendeteksi bug pencocokan persis pada versi hasil AI.
+
+### Test hijau setelah perbaikan
+
+![Test hijau](screenshots/flutter-test-week9.png)
+
+Setelah perbaikan kecil di use case, seluruh test lulus.
+
+### Ilustrasi UI pencarian
+
+![UI pencarian catatan](screenshots/notes-search-ui.png)
+
+### Hasil `flutter analyze`
+
+![Hasil flutter analyze](screenshots/flutter-analyze-week9.png)
+
+`flutter analyze` → `No issues found!` — analisis bersih.
+
+## Checklist Verifikasi Mandiri (codelab)
+
+- [x] Prompt 5 slot + konteks tersimpan di `docs/ai-log.md`.
+- [x] `flutter analyze` bersih, `flutter test` hijau.
+- [x] Temuan AI dibuktikan benar lalu diperbaiki (bug pencocokan persis → test merah → fix).
+- [x] Temuan AI ditolak dengan alasan teknis tertulis (pencocokan `==`, `SearchDelegate`).
+- [x] Keputusan per file: terima, terima + refactor, atau tolak + tulis manual — semua tercatat.
+- [x] Mampu menjelaskan tiap keputusan tanpa membuka AI.
 
 ## Refleksi
 
