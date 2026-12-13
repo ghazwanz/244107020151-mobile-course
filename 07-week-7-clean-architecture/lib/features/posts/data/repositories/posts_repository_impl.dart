@@ -10,10 +10,7 @@ import '../models/post_model.dart';
 
 /// Implementasi [PostsRepository]: cache lokal (SQLite) + jaringan (Dio).
 class PostsRepositoryImpl implements PostsRepository {
-  PostsRepositoryImpl({
-    required this.dio,
-    required this.openDb,
-  });
+  PostsRepositoryImpl({required this.dio, required this.openDb});
 
   final Dio dio;
   final Future<Database> Function() openDb;
@@ -25,9 +22,8 @@ class PostsRepositoryImpl implements PostsRepository {
       final rows = await db.query('cached_posts', orderBy: 'cached_at DESC');
       final posts = rows.map((row) {
         final payload = row['payload'] as String? ?? '{}';
-        return PostModel.fromJson(
-          jsonDecode(payload) as Map<String, dynamic>,
-        ).toEntity();
+        return PostModel.fromJson(jsonDecode(payload) as Map<String, dynamic>)
+            .toEntity();
       }).toList();
       return (posts: posts, failure: null);
     } catch (e) {
@@ -67,20 +63,18 @@ class PostsRepositoryImpl implements PostsRepository {
     final db = await openDb();
     final batch = db.batch();
     for (final post in posts) {
-      batch.insert(
-        'cached_posts',
-        {
-          'id': post.id,
-          'payload': jsonEncode(PostModel(
+      batch.insert('cached_posts', {
+        'id': post.id,
+        'payload': jsonEncode(
+          PostModel(
             userId: post.userId,
             id: post.id,
             title: post.title,
             body: post.body,
-          ).toJson()),
-          'cached_at': DateTime.now().toIso8601String(),
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+          ).toJson(),
+        ),
+        'cached_at': DateTime.now().toIso8601String(),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
     await batch.commit(noResult: true);
   }

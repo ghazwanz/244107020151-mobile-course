@@ -41,8 +41,9 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
   /// CRUD satu-baris: sengaja lewat repository langsung (bukan use case)
   /// sesuai panduan modul agar tidak over-engineering.
   Future<void> addNote({required String title, String body = ''}) async {
-    final result =
-        await ref.read(noteRepositoryProvider).addNote(title: title, body: body);
+    final result = await ref
+        .read(noteRepositoryProvider)
+        .addNote(title: title, body: body);
     if (result.failure != null) {
       throw Exception(result.failure!.message);
     }

@@ -50,8 +50,7 @@ class FakeSyncRepository implements NoteRepository {
 void main() {
   test('SyncNotes mengirim lalu menandai jumlah catatan dirty', () async {
     final repo = FakeSyncRepository(dirty: 3);
-    final result =
-        await SyncNotes(repo, uploadDelay: Duration.zero).call();
+    final result = await SyncNotes(repo, uploadDelay: Duration.zero).call();
     expect(result.failure, isNull);
     expect(result.synced, 3);
     expect(repo.markCalls, 1);
@@ -59,8 +58,7 @@ void main() {
 
   test('SyncNotes tidak menyentuh server saat tidak ada dirty', () async {
     final repo = FakeSyncRepository(dirty: 0);
-    final result =
-        await SyncNotes(repo, uploadDelay: Duration.zero).call();
+    final result = await SyncNotes(repo, uploadDelay: Duration.zero).call();
     expect(result.failure, isNull);
     expect(result.synced, 0);
     expect(repo.markCalls, 0);
@@ -68,8 +66,7 @@ void main() {
 
   test('SyncNotes meneruskan failure tanpa melempar', () async {
     final repo = FakeSyncRepository(dirty: 2, failMark: true);
-    final result =
-        await SyncNotes(repo, uploadDelay: Duration.zero).call();
+    final result = await SyncNotes(repo, uploadDelay: Duration.zero).call();
     expect(result.failure, isA<LocalFailure>());
     expect(result.synced, 0);
   });

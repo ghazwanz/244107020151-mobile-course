@@ -57,10 +57,7 @@ class _NoteDetail extends StatelessWidget {
             CircleAvatar(child: Text(note.id?.toString() ?? '-')),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                note.title,
-                style: theme.textTheme.titleLarge,
-              ),
+              child: Text(note.title, style: theme.textTheme.titleLarge),
             ),
           ],
         ),

@@ -5,12 +5,7 @@ import '../../domain/entities/note.dart';
 /// Baris catatan yang dapat dipakai ulang, menampilkan badge "belum tersinkron"
 /// bila `note.dirty == true`.
 class NoteTile extends StatelessWidget {
-  const NoteTile({
-    super.key,
-    required this.note,
-    this.onTap,
-    this.onDelete,
-  });
+  const NoteTile({super.key, required this.note, this.onTap, this.onDelete});
 
   final Note note;
   final VoidCallback? onTap;
@@ -21,11 +16,7 @@ class NoteTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(child: Text(note.id?.toString() ?? '-')),
-      title: Text(
-        note.title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
         note.body.isEmpty ? '(tanpa isi)' : note.body,
         maxLines: 2,
@@ -62,10 +53,7 @@ class _DirtyBadge extends StatelessWidget {
       ),
       child: Text(
         'belum tersinkron',
-        style: TextStyle(
-          fontSize: 10,
-          color: scheme.onTertiaryContainer,
-        ),
+        style: TextStyle(fontSize: 10, color: scheme.onTertiaryContainer),
       ),
     );
   }
