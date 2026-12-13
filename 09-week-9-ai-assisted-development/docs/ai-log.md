@@ -31,7 +31,33 @@ Kode dihasilkan lalu diverifikasi manual per baris:
 - AI menyarankan pemanggilan `filterNotes` langsung dari widget; dikoreksi menjadi
   pemanggilan lewat provider/notifier agar use case tetap di domain dan mudah diuji.
 
-## AI Prompt Challenge — review kode search
+## Debug dengan test merah
+
+Siklus: reproduksi → isolasi → test merah → perbaikan kecil → catat akar masalah.
+
+1. **Reproduksi:** filter di-revert ke hasil AI mentah — pencocokan persis `==` dan case-sensitive.
+2. **Isolasi:** bug berada di use case murni `filter_notes.dart`, bukan di widget/provider.
+3. **Test merah:** `flutter test` → `00:00 +4 -2: Some tests failed.` Dua test gagal:
+   - `filterNotes mengabaikan huruf besar/kecil pada judul` (Expected: 1, Actual: 0)
+   - `filterNotes mencocokkan substring di tengah judul` (Expected: 1, Actual: 0)
+
+   Bukti: `screenshots/flutter-test-week9-red.png`.
+4. **Perbaikan kecil:** normalisasi `query.trim().toLowerCase()` dan pencocokan
+   `note.title.toLowerCase().contains(keyword)` — satu fungsi, satu commit.
+5. **Akar masalah:** prompt awal AI hanya menyebut "pencarian judul" tanpa spesifikasi
+   perilaku pencocokan, sehingga AI memilih pencocokan persis yang paling sederhana.
+   Pelajaran: spesifikasi perilaku (case-sensitivity, substring) harus eksplisit di prompt.
+6. **Verifikasi:** `flutter analyze` bersih, `flutter test` → `00:00 +6: All tests passed!`
+
+## Refactoring Challenge — status 3 item
+
+| # | Item challenge | Status | Bukti |
+| --- | --- | --- | --- |
+| 1 | Perkecil hasil AI di atas 80 baris menjadi fungsi/use case kecil yang bisa diuji | ✅ Selesai | Fungsi terbesar: `NotesPage.build` (UI, terdekomposisi ke `_EmptyState`); use case `filterNotes` hanya 13 baris. `wc -l lib/features/notes/domain/*.dart` maks 13. |
+| 2 | Pindahkan filter/search dari widget ke use case domain murni | ✅ Selesai | Logika filter ada di `domain/filter_notes.dart`; widget hanya memanggil `notifier.results()`. `grep -rn "filterNotes" lib/` tidak muncul di `presentation/`. |
+| 3 | Hapus import lintas layer, pastikan analyze tetap bersih | ✅ Selesai | `grep -rn "import.*(flutter|dio|sqlite)" lib/features/notes/domain/` kosong; `flutter analyze` → `No issues found!` |
+
+## AI Prompt Challenge — review kode pencarian
 
 ```
 Review kode search Flutter ini sebagai senior dev.
