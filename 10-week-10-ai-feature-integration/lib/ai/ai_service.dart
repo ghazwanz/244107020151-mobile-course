@@ -25,7 +25,8 @@ class AiService implements AiClient {
   Future<String> ask(String question) async {
     final apiKey = await _store.readKey();
     if (apiKey == null || apiKey.isEmpty) {
-      throw const AiException('API key tidak tersedia. Silakan atur di pengaturan.');
+      throw const AiException(
+          'API key tidak tersedia. Silakan atur di pengaturan.');
     }
 
     final response = await _client.post(

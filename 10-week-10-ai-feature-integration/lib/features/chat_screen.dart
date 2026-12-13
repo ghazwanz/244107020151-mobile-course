@@ -131,7 +131,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(12),
-              itemCount: state.messages.length + (state.status == ChatStatus.loading ? 1 : 0),
+              itemCount: state.messages.length +
+                  (state.status == ChatStatus.loading ? 1 : 0),
               itemBuilder: (context, index) {
                 if (index == state.messages.length) {
                   return const Padding(
