@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/cached_feed_repository.dart';
 import '../data/in_memory_feed_repository.dart';
 import '../domain/feed_item.dart';
 import '../domain/feed_repository.dart';
@@ -27,7 +28,8 @@ class _FeedPageState extends State<FeedPage> {
   @override
   void initState() {
     super.initState();
-    _repository = widget.repository ?? InMemoryFeedRepository();
+    _repository =
+        widget.repository ?? CachedFeedRepository(InMemoryFeedRepository());
     _scrollController.addListener(_onScroll);
     _loadNextPage();
   }
