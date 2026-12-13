@@ -1,13 +1,12 @@
 import 'note.dart';
 
-/// Use case murni: filter judul notes, tidak case-sensitive.
-/// Query kosong atau hanya spasi mengembalikan seluruh daftar.
+/// Use case murni: filter judul catatan.
+/// [BUG - hasil AI mentah]: pencocokan persis dan case-sensitive.
 List<Note> filterNotes(List<Note> notes, String query) {
-  final keyword = query.trim().toLowerCase();
-  if (keyword.isEmpty) {
+  if (query.trim().isEmpty) {
     return List<Note>.unmodifiable(notes);
   }
   return List<Note>.unmodifiable(
-    notes.where((note) => note.title.toLowerCase().contains(keyword)),
+    notes.where((note) => note.title == query),
   );
 }
