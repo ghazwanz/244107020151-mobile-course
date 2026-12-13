@@ -22,6 +22,21 @@ Catatan: implementasi ini memakai response `generateContent` non-streaming. Indi
 - `flutter_secure_storage` — menyimpan `ai_api_key` di keystore OS
 - `flutter_riverpod` — `Provider` + `Notifier` untuk state chat
 
+## Struktur
+
+```text
+lib/
+├── ai/
+│   ├── ai_client.dart            # kontrak AiClient + ApiKeyStore
+│   ├── ai_service.dart           # Gemini generateContent
+│   └── secure_api_key_store.dart # flutter_secure_storage
+├── features/chat_screen.dart     # UI chat, loading, dialog fallback
+└── main.dart
+test/
+├── ai_service_test.dart          # 5 test service (MockClient)
+└── chat_screen_test.dart         # 3 widget test (fake client)
+```
+
 ## Kunci API
 
 Kunci **tidak pernah** ditulis di source code maupun di-commit. `AiService` membaca key dari `SecureApiKeyStore` saat request. Untuk memakai API asli, panggil `AiService.saveApiKey(key)` dari layar pengaturan (atau isi keystore lewat perangkat). Test tanpa kunci tetap hijau karena service di-mock.
@@ -67,6 +82,33 @@ No issues found! (ran in 2.3s)
 | Respons tidak relevan | Validasi teks; kosong → `AiException` + fallback |
 
 Detail di [`docs/risk-matriks.md`](./docs/risk-matriks.md). Catatan prompt dan keputusan verifikasi di [`docs/ai-log.md`](./docs/ai-log.md).
+
+## Test yang Dijalankan
+
+| Skenario | Jenis | Hasil |
+| --- | --- | --- |
+| Key kosong → `AiException` ramah | Unit | ✅ |
+| Status non-200 → `AiException` | Unit | ✅ |
+| Body tanpa `candidates` → `AiException` | Unit | ✅ |
+| Respons valid → teks jawaban | Unit | ✅ |
+| Simpan key ke store | Unit | ✅ |
+| Kirim pesan → loading → jawaban tampil | Widget | ✅ |
+| Error → dialog fallback + tombol coba lagi | Widget | ✅ |
+| Tombol kirim nonaktif saat loading | Widget | ✅ |
+
+Tidak ada jaringan nyata: `MockClient` mengembalikan body Gemini palsu, `FakeAiClient` dipakai di widget test.
+
+## Mini Project Checklist
+
+- [x] Satu fitur AI terintegrasi: chat asisten kampus.
+- [x] API key tidak ada di source code dan tidak di-commit.
+- [x] System prompt + batas privasi eksplisit.
+- [x] Loading state, penanganan error, dan fallback dialog.
+- [x] Tabel risiko & mitigasi di `docs/risk-matriks.md`.
+- [x] 8 test hijau tanpa request nyata.
+- [x] `flutter analyze` bersih.
+- [x] README + screenshot + refleksi.
+- [x] `docs/ai-log.md` memuat prompt, output awal, keputusan, dan verifikasi.
 
 ## Refleksi
 
