@@ -45,6 +45,15 @@ flutter test      # 00:01 +6: All tests passed!
 - 4 unit test `filterNotes`: query kosong, case-insensitive, substring, hasil kosong.
 - 2 widget test: menampilkan judul catatan setelah dimuat, dan menampilkan empty state saat query tidak cocok.
 
+### Uji manual (5 menit)
+
+| Langkah | Hasil diharapkan | Hasil aktual |
+| --- | --- | --- |
+| Ketik `flutter` di kolom pencarian | Dua judul yang mengandung "Flutter" tampil | Sesuai |
+| Ketik `FLUTTER` (huruf besar) | Hasil sama dengan `flutter` | Sesuai |
+| Ketik `zzz` | Empty state "Catatan tidak ditemukan" | Sesuai |
+| Kosongkan kolom | Semua catatan tampil kembali | Sesuai |
+
 ### Debug dengan test merah (bukti siklus verifikasi)
 
 Filter di-revert sengaja ke hasil mentah AI (pencocokan persis `==`) untuk membuktikan test mendeteksi bug:
@@ -95,6 +104,17 @@ Setelah perbaikan kecil di use case, seluruh test lulus.
 - [x] Temuan AI ditolak dengan alasan teknis tertulis (pencocokan `==`, `SearchDelegate`).
 - [x] Keputusan per file: terima, terima + refactor, atau tolak + tulis manual — semua tercatat.
 - [x] Mampu menjelaskan tiap keputusan tanpa membuka AI.
+
+## Mini Project Checklist
+
+- [x] Fitur kecil dibatasi: satu pencarian judul catatan.
+- [x] Prompt 5 slot + konteks project terdokumentasi.
+- [x] Output awal AI disimpan sebelum diperbaiki.
+- [x] Satu bug AI direproduksi lewat test merah lalu diperbaiki.
+- [x] Refactor ke use case domain murni dan bebas import Flutter.
+- [x] 4 unit test + 2 widget test hijau.
+- [x] README + screenshot asli + refleksi.
+- [x] `docs/ai-log.md` memuat prompt, keputusan, dan bukti verifikasi.
 
 ## Refleksi
 

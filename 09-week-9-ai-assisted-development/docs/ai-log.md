@@ -16,6 +16,29 @@ Tugas: buat field pencarian di NotesPage, hasil filter
 Output: kode + cara uji.
 ```
 
+### Konteks yang ditempel ke prompt
+
+```
+lib/features/notes/
+├── domain/note.dart              # id, title, body
+├── domain/note_repository.dart   # Future<List<Note>> getNotes()
+├── data/in_memory_note_repository.dart
+└── presentation/pages/notes_page.dart
+State: Riverpod Notifier (notes, loading)
+Flutter 3.x, flutter_riverpod ^2.5.0, flutter_lints ^5.0.0
+```
+
+## Output awal AI (sebelum verifikasi)
+
+```dart
+// Usulan pertama di notes_page.dart
+final keyword = query.trim();
+final filtered = notes.where((note) => note.title == keyword).toList();
+```
+
+Kode di atas lolos compile, tetapi perilakunya salah: pencarian menjadi persis dan
+case-sensitive. Output ini tidak langsung dipakai; lihat bagian halusinasi dan test merah.
+
 ## Hasil
 
 Kode dihasilkan lalu diverifikasi manual per baris:

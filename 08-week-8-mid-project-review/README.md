@@ -28,7 +28,8 @@ Dokumen pendukung:
 - `docs/audit-riwayat.md` — hasil audit `git log`, `git branch`, `git status` beserta temuan.
 - `docs/branching-model.md` — aturan branch dan keputusan tanpa `develop` permanen.
 - `docs/review-checklist.md` — tabel perbaikan commit, checklist kesiapan paruh semester, rencana memecah PR.
-- `docs/ci-reference.md` — workflow CI yang memasang `.github/workflows/ci.yml` di root.
+- `docs/ci-reference.md` — salinan workflow CI root yang memakai `working-directory` project minggu 7.
+- `docs/pr-template.md` — template PR + data review simulasi (disimpan lokal, tidak di-commit sesuai arahan).
 - `docs/ai-review-vs-keputusan.md` — 5 temuan AI: 3 diterima dengan bukti, 2 ditolak dengan alasan.
 
 ## Fitur yang Ditinjau
@@ -83,6 +84,26 @@ Output asli: `Formatted 33 files (0 changed)` — format sudah rapi.
 ![Ilustrasi review PR](screenshots/pr-review.png)
 
 Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, hasil: *request changes* hingga *approve*.
+
+## Testing per Fitur
+
+| Perubahan perilaku | Pemeriksaan otomatis | Uji manual 5 menit | Hasil |
+| --- | --- | --- | --- |
+| Validasi judul catatan kosong | `flutter test test/validate_note_test.dart` | Kosongkan judul, tekan simpan | Pesan error muncul, catatan tidak tersimpan |
+| Filter catatan offline | `flutter test` (suite notes) | Matikan jaringan, buka daftar catatan | Daftar tetap tampil dari cache |
+| Notifikasi jadwal | `flutter test` (suite notifications) | Buka halaman notifikasi tanpa data | Empty state tampil, tanpa crash |
+
+Bukti mentah ada di `screenshots/flutter-analyze-week7.png`, `screenshots/flutter-test-week7.png`, dan `screenshots/dart-format-week7.png`.
+
+## Mini Project Checklist
+
+- [x] Minimal 1 issue + 1 PR kecil — simulasi terdokumentasi `#23` dan PR `feat(notifications)`.
+- [x] Template PR lengkap — `docs/pr-template.md` (lokal, tidak di-commit).
+- [x] Bukti `flutter analyze` + `flutter test` di README dan `screenshots/`.
+- [x] Dokumentasi prompt AI + tabel usulan-vs-keputusan + bukti terima/tolak di `docs/ai-review-vs-keputusan.md`.
+- [x] Struktur folder `docs/`, `README.md`, `screenshots/`.
+- [x] Refleksi 4 poin di bawah.
+- [x] Workflow CI memakai `working-directory` project minggu 7 (root tidak punya `pubspec.yaml`).
 
 ## Refleksi
 

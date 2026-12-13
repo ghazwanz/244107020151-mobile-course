@@ -8,6 +8,25 @@ Kebijakan codelab: AI boleh membantu, tetapi setiap baris dibaca, API diverifika
 
 **Output AI (ringkasan):** class `AiService` dengan `ask()` dan `saveApiKey()` seperti contoh codelab.
 
+**Potongan output awal yang diverifikasi:**
+
+```dart
+Future<String> ask(String question) async {
+  final storage = const FlutterSecureStorage();
+  final key = await storage.read(key: 'ai_api_key');
+  final res = await http.post(
+    Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=$key'),
+    headers: {'Content-Type': 'application/json'},
+    body: jsonEncode({
+      'contents': [
+        {'parts': [{'text': question}]}
+      ]
+    }),
+  );
+  return jsonDecode(res.body)['candidates'][0]['content']['parts'][0]['text'];
+}
+```
+
 **Keputusan:**
 - ✅ Diterima: struktur request/response sesuai dokumentasi codelab.
 - ♻️ Di-refactor: storage dan client diinjeksi lewat `ApiKeyStore` / `http.Client`. Tanpa itu test harus menyentuh keystore & jaringan nyata.
@@ -31,6 +50,16 @@ Kebijakan codelab: AI boleh membantu, tetapi setiap baris dibaca, API diverifika
 **Output AI (ringkasan):** persona + batas privasi.
 
 **Keputusan:** ✅ Diterima, lalu ditambahkan larangan eksplisit NIK/telepon/alamat sesuai catatan keamanan codelab.
+
+## Prompt 4 — Uji prompt pengguna
+
+**System prompt final:** lihat `README.md` bagian prompt design.
+
+**User prompt contoh:** `Jadwal hari Senin?`
+
+**Output yang diharapkan:** jawaban maksimal dua kalimat, Bahasa Indonesia, tanpa meminta data pribadi. Contoh bentuk respons: `Kelas Senin dimulai pukul 08.00 dengan Metpen, lalu PcVK pukul 13.00. Cek grup kelas untuk perubahan jadwal.`
+
+**Keputusan:** ✅ Format jawaban dan batas privasi sesuai. Response asli tidak dijalankan karena tidak ada API key; test memakai `MockClient` dengan body Gemini yang valid.
 
 ## Verifikasi mandiri
 

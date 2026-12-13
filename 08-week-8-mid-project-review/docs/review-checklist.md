@@ -12,11 +12,15 @@ Contoh pesan commit lama dari riwayat portofolio (lihat `audit-riwayat.md`) yang
 
 ## 2. Checklist kesiapan paruh semester
 
+- [x] Branch dibuat dari `main` (kesepakatan repo, lihat `branching-model.md`), satu PR satu fitur.
+- [x] Issue tertutup lewat PR (`Closes #...`) — simulasi terdokumentasi, belum push.
+- [x] Minimal 3 komentar review bermakna ditindaklanjuti sampai approve.
 - [x] Struktur feature-first terbukti (folder per minggu, aturan dependensi minggu 7).
 - [x] `flutter analyze` bersih, `dart format` rapi.
 - [x] `flutter test` hijau (bukti di `screenshots/`).
 - [x] Commit kecil dengan pesan konvensional; satu commit satu perubahan logis (`git add -p`).
 - [x] README + screenshot + cara menjalankan lengkap.
+- [x] Tabel usulan AI vs keputusan final ada di `docs/ai-review-vs-keputusan.md`.
 - [x] Semua komentar review ditindaklanjuti.
 - [ ] Branch `develop` permanen — sengaja belum dibuat, lihat `branching-model.md`.
 
@@ -35,3 +39,16 @@ PR besar simulasi `feat(notifications)` berukuran 420 baris dipecah menjadi 3 PR
 | PR 3 | Test unit dan widget | ± 120 baris | < 15 menit |
 
 Aturan codelab: PR siap review < 300 baris perubahan dan < 3 hari kerja; PR yang berstatus *request changes* tidak di-merge sebelum disetujui kembali.
+
+## 5. Simulasi review sejawat (belum push)
+
+Label: **simulasi terdokumentasi**. Reviewer: **Sultan Nashira Ariva**. PR: `feat(notifications): tampilkan notifikasi jadwal kuliah`. Keputusan awal: **Request changes**.
+
+| # | Jenis | Temuan | Tindak lanjut |
+| --- | --- | --- | --- |
+| 1 | Kebenaran | `schedule.provider` membaca data sebelum termuat (null-safety) | Tambah guard loading sebelum akses field |
+| 2 | Kebenaran | Refresh gagal tidak menampilkan state error | Tambah state error + tombol coba lagi |
+| 3 | Arsitektur | Service notifikasi diimpor langsung dari widget | Pindahkan akses ke notifier/repository |
+| 4 | Test | Belum ada test kasus jadwal kosong | Tambah widget test empty state |
+
+Setelah keempat temuan ditindaklanjuti dan verifikasi ulang, status berubah menjadi **Approve**. Issue terkait ditutup lewat `Closes #23` pada deskripsi PR.
