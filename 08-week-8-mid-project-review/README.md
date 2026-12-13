@@ -66,6 +66,7 @@ flutter test
 | `screenshots/flutter-analyze-week7.png` | Asli — output `flutter analyze` tanpa masalah |
 | `screenshots/flutter-test-week7.png` | Asli — output `flutter test`, 11 test lulus |
 | `screenshots/dart-format-week7.png` | Asli — output `dart format --set-exit-if-changed`, 0 perubahan |
+| `screenshots/pr-review.png` | Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, detail di `docs/pr-template.md` |
 
 Ilustrasi alur review PR (`feat(notifications)`, reviewer Sultan Nashira Ariva) didokumentasikan lengkap di `docs/pr-template.md`.
 
