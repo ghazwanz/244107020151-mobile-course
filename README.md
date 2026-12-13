@@ -37,7 +37,7 @@ Pengembangan aplikasi mobile pada portofolio ini memanfaatkan ekosistem resmi:
 | **07** | Clean Architecture in Flutter                  | [07-week-7-clean-architecture](./07-week-7-clean-architecture/)                                                       |   ✅   |
 | **08** | Mid-Project Review & Architecture Assessment   | [08-week-8-mid-project-review](./08-week-8-mid-project-review/)                                                       |   ✅   |
 | **09** | AI-Assisted Mobile Development                 | [09-week-9-ai-assisted-development](./09-week-9-ai-assisted-development/)                                             |   ✅   |
-| **10** | AI Feature Integration                         | [10-week-10-ai-feature-integration](./10-week-10-ai-feature-integration/)                                             |        |
+| **10** | AI Feature Integration                         | [10-week-10-ai-feature-integration](./10-week-10-ai-feature-integration/)                                             |   ✅   |
 | **11** | Performance Optimization & Profiling           | [11-week-11-performance-optimization](./11-week-11-performance-optimization/)                                         |        |
 | **12** | Testing & Quality Assurance                    | [12-week-12-testing-quality-assurance](./12-week-12-testing-quality-assurance/)                                       |        |
 | **13** | CI/CD Automation with GitHub Actions           | [13-week-13-ci-cd-automation](./13-week-13-ci-cd-automation/)                                                         |        |
