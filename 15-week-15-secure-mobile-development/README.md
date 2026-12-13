@@ -45,7 +45,7 @@ Aplikasi tidak di-run pada praktikum. Unit/widget test memakai `InMemoryTokenSto
 
 ```text
 flutter analyze → No issues found!
-flutter test    → 00:00 +15: All tests passed!
+flutter test    → 00:01 +17: All tests passed!
 ```
 
 ![Hasil flutter analyze](screenshots/flutter-analyze-week15.png)

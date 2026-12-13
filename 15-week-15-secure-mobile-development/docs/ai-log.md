@@ -44,4 +44,10 @@ class SafeLogger {
 
 ## Refactoring Challenge
 
-Temuan terverifikasi berprioritas tertinggi adalah **#1 / SEC-006**. Perbaikan, test regresinya, dan keputusan akhir dicatat di bagian ini setelah langkah 8 selesai.
+Temuan terverifikasi berprioritas tertinggi adalah **#1 / SEC-006** (severity tinggi di `security-review.md`).
+
+- **Prompt:** prompt review di atas, dengan konteks `SafeLogger` yang sudah disamarkan (tanpa token asli).
+- **Konteks yang dikirim:** potongan `redact()` generik saja; tidak ada header/token asli.
+- **Temuan AI:** regex hanya menangani `kunci=nilai`, sehingga `Authorization: Bearer ...` lolos.
+- **Koreksi dan bukti:** ditambahkan dua test SEC-006 yang **merah dulu** (`+3 -2: Some tests failed`), lalu `SafeLogger.redact` diperluas menangani `Authorization: Bearer ...` dan `Bearer ...` lepas. Sesudah perbaikan: `flutter analyze` bersih dan `flutter test` → `00:01 +17: All tests passed!`
+- **Keputusan akhir:** terima temuan; perbaikan terbatas pada redaksi log sehingga tidak menimbulkan risiko baru pada alur autentikasi. Status SEC-006 di `security-review.md` diubah menjadi diperbaiki.

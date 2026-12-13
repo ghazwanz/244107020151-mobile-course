@@ -23,5 +23,19 @@ void main() {
         'memuat daftar tugas 3 item',
       );
     });
+
+    test('meredaksi header Authorization Bearer (SEC-006)', () {
+      expect(
+        SafeLogger.redact('GET /me Authorization: Bearer abc.def.ghi'),
+        'GET /me Authorization: Bearer [DIREDAKSI]',
+      );
+    });
+
+    test('meredaksi Bearer tanpa label header (SEC-006)', () {
+      expect(
+        SafeLogger.redact('header Bearer eyJhbGciOiJIUzI1NiJ9 habis'),
+        'header Bearer [DIREDAKSI] habis',
+      );
+    });
   });
 }
