@@ -66,6 +66,7 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
+      key: Key('notes-empty-state'),
       padding: EdgeInsets.all(24),
       child: Center(
         child: Text(
