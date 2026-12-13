@@ -1,1 +1,77 @@
-# Laporan Jobsheet Mingguan: Week 08 - Mid-Project Review & Architecture Assessment
+# Week 8 — Mid Project Review & Code Review
+
+Laporan review kode dan disiplin kolaborasi untuk project Minggu 5–7 (`week5_offline_notes`, `campus_notify`, dan hasil refactor Clean Architecture di `07-week-7-clean-architecture`). Codelab ini mereview project yang sudah ada, bukan membuat dari nol.
+
+Sumber: [Codelab Minggu 8](https://jti-polinema.github.io/flutter-codelab/08-minggu-8-mid-project-review-code-review/index.html)
+
+## Status Paruh Semester
+
+| Aspek | Status |
+| --- | --- |
+| Project Minggu 5–7 | Selesai dan terlacak di git (project week 7 dilacak penuh mulai minggu ini) |
+| Arsitektur | Feature-first, presentation -> domain <- data (aturan minggu 7) |
+| Pemeriksaan mesin | `flutter analyze` bersih, `dart format` rapi, `flutter test` hijau (11 test) |
+| Kolaborasi | Alur issue → branch → PR → review → merge sudah terdokumentasi |
+| Kebijakan AI | Reviewer awal boleh AI; keputusan final milik mahasiswa (bukti di `docs/ai-review-vs-keputusan.md`) |
+
+## Peta Issue/PR (simulasi terdokumentasi)
+
+| Item | Referensi |
+| --- | --- |
+| Issue #23 | `fix/23-crash-saat-offline` → PR "Closes #23" |
+| Issue #12 | Validasi judul kosong → PR template contoh |
+| PR simulasi | `feat(notifications): tampilkan notifikasi jadwal kuliah` — direview **Sultan Nashira Ariva**, keputusan awal *request changes* |
+| Refactoring challenge | PR 420 baris dipecah jadi 3 PR kecil (model+repo, notifier+UI, test) |
+
+Dokumen pendukung:
+
+- `docs/audit-riwayat.md` — hasil audit `git log`, `git branch`, `git status` beserta temuan.
+- `docs/branching-model.md` — aturan branch dan keputusan tanpa `develop` permanen.
+- `docs/review-checklist.md` — tabel perbaikan commit, checklist kesiapan paruh semester, rencana memecah PR.
+- `docs/pr-template.md` — template PR, alur issue, pola komentar review, hasil review sejawat.
+- `docs/ci-reference.md` — workflow CI yang memasang `.github/workflows/ci.yml` di root.
+- `docs/ai-review-vs-keputusan.md` — 5 temuan AI: 3 diterima dengan bukti, 2 ditolak dengan alasan.
+
+## Fitur yang Ditinjau
+
+- Catatan offline (SQLite, sync offline-first) — minggu 5.
+- Autentikasi mock + FCM — minggu 6.
+- Refactor Clean Architecture + dependency rule — minggu 7.
+
+## Stack Teknologi
+
+- Flutter (Dart SDK ^3.x), Riverpod, SQLite, Dio
+- Git & GitHub (branching model, CI via GitHub Actions)
+
+## Cara Menjalankan
+
+```bash
+cd 07-week-7-clean-architecture
+flutter pub get
+flutter analyze
+flutter test
+```
+
+## Hasil yang Dicapai
+
+- Audit riwayat git selesai: 4 temuan (commit langsung ke `main`, pesan samar, `.DS_Store` belum diabaikan, `.agents/` tidak terlacak) beserta tindak lanjutnya.
+- Tiga pemeriksaan mesin hijau pada project yang ditinjau (bukti di `screenshots/`).
+- Disiplin kolaborasi terdokumentasi: format commit, template PR, daftar periksa review, workflow CI.
+- Kebijakan AI terverifikasi: minimal 2 temuan AI dibuktikan benar, minimal 1 ditolak beralasan (kenyataannya 3 terima / 2 tolak).
+
+## Tangkapan Layar
+
+| Berkas | Keterangan |
+| --- | --- |
+| `screenshots/flutter-analyze-week7.png` | Asli — output `flutter analyze` tanpa masalah |
+| `screenshots/flutter-test-week7.png` | Asli — output `flutter test`, 11 test lulus |
+| `screenshots/dart-format-week7.png` | Asli — output `dart format --set-exit-if-changed`, 0 perubahan |
+
+Ilustrasi alur review PR (`feat(notifications)`, reviewer Sultan Nashira Ariva) didokumentasikan lengkap di `docs/pr-template.md`.
+
+## Refleksi
+
+- **Bedanya approve buta (LGTM) dengan approve yang bertanggung jawab?** Approve buta hanya memindahkan tanggung jawab ke reviewer berikutnya; risikonya bug lolos ke `main` dan kepercayaan tim pada proses review runtuh. Approve yang bertanggung jawab didasari checkout, jalankan tes, dan uji manual.
+- **Kapan komentar wajib *request changes*?** Saat menemukan masalah kebenaran (bug, null-safety, jalur error) atau pelanggaran arsitektur — bukan sekadar saran gaya yang bisa ditangani formatter.
+- **Bagian review AI yang ditolak?** Saran migrasi ke `states_rebuilder` ditolak karena melanggar batasan arsitektur; saran `const` disederhanakan menjadi aturan linter agar perbaikannya berkelanjutan, bukan sekadar tambalan satu kali.
+- **Satu hal konkret yang diperbaiki setelah review?** Fungsi `build` yang mencampur tiga tanggung jawab dipecah — validasi dipindah ke `core/validate.dart` sehingga bisa diuji unit tanpa widget.
