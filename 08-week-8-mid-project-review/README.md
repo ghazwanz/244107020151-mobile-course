@@ -60,14 +60,29 @@ flutter test
 
 ## Tangkapan Layar
 
-| Berkas | Keterangan |
-| --- | --- |
-| `screenshots/flutter-analyze-week7.png` | Asli — output `flutter analyze` tanpa masalah |
-| `screenshots/flutter-test-week7.png` | Asli — output `flutter test`, 11 test lulus |
-| `screenshots/dart-format-week7.png` | Asli — output `dart format --set-exit-if-changed`, 0 perubahan |
-| `screenshots/pr-review.png` | Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, hasil: request changes hingga approve |
+### Hasil `flutter analyze`
 
-Ilustrasi alur review PR (`feat(notifications)`, reviewer Sultan Nashira Ariva) tersedia di `screenshots/pr-review.png`.
+![Hasil flutter analyze](screenshots/flutter-analyze-week7.png)
+
+Output asli: `No issues found! (ran in 3.0s)` — analisis bersih tanpa error.
+
+### Hasil `flutter test`
+
+![Hasil flutter test](screenshots/flutter-test-week7.png)
+
+Output asli: `00:00 +11: All tests passed!` — 11 test unit lulus.
+
+### Hasil `dart format`
+
+![Hasil dart format](screenshots/dart-format-week7.png)
+
+Output asli: `Formatted 33 files (0 changed)` — format sudah rapi.
+
+### Ilustrasi alur review PR
+
+![Ilustrasi review PR](screenshots/pr-review.png)
+
+Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, hasil: *request changes* hingga *approve*.
 
 ## Refleksi
 
