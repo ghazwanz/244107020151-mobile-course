@@ -28,7 +28,6 @@ Dokumen pendukung:
 - `docs/audit-riwayat.md` — hasil audit `git log`, `git branch`, `git status` beserta temuan.
 - `docs/branching-model.md` — aturan branch dan keputusan tanpa `develop` permanen.
 - `docs/review-checklist.md` — tabel perbaikan commit, checklist kesiapan paruh semester, rencana memecah PR.
-- `docs/pr-template.md` — template PR, alur issue, pola komentar review, hasil review sejawat.
 - `docs/ci-reference.md` — workflow CI yang memasang `.github/workflows/ci.yml` di root.
 - `docs/ai-review-vs-keputusan.md` — 5 temuan AI: 3 diterima dengan bukti, 2 ditolak dengan alasan.
 
@@ -66,9 +65,9 @@ flutter test
 | `screenshots/flutter-analyze-week7.png` | Asli — output `flutter analyze` tanpa masalah |
 | `screenshots/flutter-test-week7.png` | Asli — output `flutter test`, 11 test lulus |
 | `screenshots/dart-format-week7.png` | Asli — output `dart format --set-exit-if-changed`, 0 perubahan |
-| `screenshots/pr-review.png` | Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, detail di `docs/pr-template.md` |
+| `screenshots/pr-review.png` | Ilustrasi alur review PR `feat(notifications)` — reviewer Sultan Nashira Ariva, hasil: request changes hingga approve |
 
-Ilustrasi alur review PR (`feat(notifications)`, reviewer Sultan Nashira Ariva) didokumentasikan lengkap di `docs/pr-template.md`.
+Ilustrasi alur review PR (`feat(notifications)`, reviewer Sultan Nashira Ariva) tersedia di `screenshots/pr-review.png`.
 
 ## Refleksi
 
