@@ -1,6 +1,6 @@
 import 'note.dart';
 
-/// Use case murni: filter judul notes, tidak case-sensitive.
+/// Use case murni: filter judul catatan, tidak case-sensitive.
 /// Query kosong atau hanya spasi mengembalikan seluruh daftar.
 List<Note> filterNotes(List<Note> notes, String query) {
   final keyword = query.trim().toLowerCase();
