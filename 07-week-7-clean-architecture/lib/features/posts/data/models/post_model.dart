@@ -19,17 +19,12 @@ class PostModel extends Post {
   }
 
   Map<String, dynamic> toJson() => {
-        'userId': userId,
-        'id': id,
-        'title': title,
-        'body': body,
-      };
+    'userId': userId,
+    'id': id,
+    'title': title,
+    'body': body,
+  };
 
   /// Konversi ke entity murni sebelum menyeberang ke domain/presentation.
-  Post toEntity() => Post(
-        userId: userId,
-        id: id,
-        title: title,
-        body: body,
-      );
+  Post toEntity() => Post(userId: userId, id: id, title: title, body: body);
 }

@@ -64,7 +64,9 @@ class NotesPage extends ConsumerWidget {
                               note: note,
                               onTap: note.id == null
                                   ? null
-                                  : () => context.push(Routes.noteDetail(note.id!)),
+                                  : () => context.push(
+                                      Routes.noteDetail(note.id!),
+                                    ),
                               onDelete: note.id == null
                                   ? null
                                   : () => _confirmDelete(context, ref, note),
@@ -94,8 +96,8 @@ class NotesPage extends ConsumerWidget {
     final message = result.failure != null
         ? result.failure!.message
         : (result.synced == 0
-            ? 'Semua catatan sudah tersinkron.'
-            : '${result.synced} catatan berhasil disinkronkan.');
+              ? 'Semua catatan sudah tersinkron.'
+              : '${result.synced} catatan berhasil disinkronkan.');
     messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
@@ -161,10 +163,7 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
   void _submit() {
     final title = _titleController.text.trim();
     if (title.isEmpty) return;
-    Navigator.pop(
-      context,
-      (title: title, body: _bodyController.text.trim()),
-    );
+    Navigator.pop(context, (title: title, body: _bodyController.text.trim()));
   }
 
   @override
@@ -189,10 +188,7 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Batal'),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Simpan'),
-        ),
+        FilledButton(onPressed: _submit, child: const Text('Simpan')),
       ],
     );
   }
@@ -213,8 +209,11 @@ class _DirtyBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          Icon(Icons.cloud_upload_outlined,
-              size: 18, color: scheme.onTertiaryContainer),
+          Icon(
+            Icons.cloud_upload_outlined,
+            size: 18,
+            color: scheme.onTertiaryContainer,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

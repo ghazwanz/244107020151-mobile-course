@@ -30,8 +30,9 @@ class DarkModeNotifier extends AsyncNotifier<bool> {
   }
 }
 
-final darkModeProvider =
-    AsyncNotifierProvider<DarkModeNotifier, bool>(DarkModeNotifier.new);
+final darkModeProvider = AsyncNotifierProvider<DarkModeNotifier, bool>(
+  DarkModeNotifier.new,
+);
 
 /// Waktu terakhir aplikasi dibuka, dibaca dari SharedPreferences.
 final lastOpenedProvider = FutureProvider<String?>(

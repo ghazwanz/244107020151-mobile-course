@@ -15,10 +15,7 @@ import '../../domain/repositories/posts_repository.dart';
 final dioProvider = Provider<Dio>((ref) => createDio());
 
 final postsRepositoryProvider = Provider<PostsRepository>((ref) {
-  return PostsRepositoryImpl(
-    dio: ref.watch(dioProvider),
-    openDb: openAppDb,
-  );
+  return PostsRepositoryImpl(dio: ref.watch(dioProvider), openDb: openAppDb);
 });
 
 // ---------------------------------------------------------------------------
@@ -49,6 +46,6 @@ class PostsCacheNotifier extends AsyncNotifier<List<Post>> {
 
 final postsCacheProvider =
     AsyncNotifierProvider<PostsCacheNotifier, List<Post>>(
-  PostsCacheNotifier.new,
-  retry: (retryCount, error) => null,
-);
+      PostsCacheNotifier.new,
+      retry: (retryCount, error) => null,
+    );

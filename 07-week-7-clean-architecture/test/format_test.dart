@@ -3,10 +3,7 @@ import 'package:week7_clean_architecture/core/format.dart';
 
 void main() {
   test('formatDateTime menghasilkan format ramah baca', () {
-    expect(
-      formatDateTime(DateTime(2026, 10, 9, 18, 26)),
-      '09 Okt 2026, 18:26',
-    );
+    expect(formatDateTime(DateTime(2026, 10, 9, 18, 26)), '09 Okt 2026, 18:26');
   });
 
   test('parseStoredDateTime aman untuk nilai kosong/invalid', () {

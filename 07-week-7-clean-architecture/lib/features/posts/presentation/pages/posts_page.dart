@@ -35,7 +35,10 @@ class PostsPage extends ConsumerWidget {
               error: (err, _) => Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('Gagal memuat: $err', textAlign: TextAlign.center),
+                  child: Text(
+                    'Gagal memuat: $err',
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
               data: (posts) {

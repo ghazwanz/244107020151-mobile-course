@@ -76,9 +76,8 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: Routes.noteDetailPattern,
-      builder: (context, state) => NoteDetailPage(
-        noteId: parseNoteId(state.pathParameters['id']),
-      ),
+      builder: (context, state) =>
+          NoteDetailPage(noteId: parseNoteId(state.pathParameters['id'])),
     ),
   ],
 );

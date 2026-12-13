@@ -10,12 +10,7 @@ Future<void> main() async {
   // repository di `main`), lalu pakai container yang sama untuk aplikasi.
   final container = ProviderContainer();
   await container.read(prefsRepositoryProvider).markOpenedNow();
-  runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: const MyApp(),
-    ),
-  );
+  runApp(UncontrolledProviderScope(container: container, child: const MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
@@ -27,10 +22,7 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Week 7 - Clean Architecture',
       routerConfig: appRouter,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       darkTheme: ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
